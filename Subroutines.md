@@ -18,15 +18,17 @@
 ## Catalog
 |Subroutine|Parameters|Description|HTTP<br/>Method|Path|
 |:---|:---|:---|:---|:---|
-|products|    Hash $config,<br/>    Hash :$search_criteria = %()<br/>) {<br/>    my $query_string = search-criteria-to-query-string $search_criteria;<br/>    Magento::HTTP::request<br/>        method  => 'GET',<br/>        config  => $config,<br/>        uri     => "rest/V1/products?$query_string"<br/>}<br/>#POST   /V1/products<br/>our multi products(<br/>    Hash $config,<br/>    Hash :$data!|Get product list|GET|/V1/products|
+|products|    Hash $config,<br/>    Hash :$search_criteria = %{}|Get product list|GET|/V1/products|
+|products|    Hash $config,<br/>    Hash :$data!|Create product|POST|/V1/products|
 |products|    Hash $config,<br/>    Str  :$sku!,<br/>    Hash :$data!|Create product|PUT|/V1/products/:sku|
 |products|    Hash $config,<br/>    Str  :$sku!|Get info about product by product SKU|GET|/V1/products/:sku|
 |products-delete|    Hash $config,<br/>    Str  :$sku!||DELETE|/V1/products/:sku|
 |products-attributes-types|    Hash $config,|Retrieve list of product attribute types|GET|/V1/products/attributes/types|
-|products-attributes|    Hash $config,<br/>    Hash :$search_criteria = %()<br/>) {<br/>    my $query_string = search-criteria-to-query-string $search_criteria;<br/>    Magento::HTTP::request<br/>        method  => 'GET',<br/>        config  => $config,<br/>        uri     => "rest/V1/products/attributes?$query_string";<br/>}<br/>#POST   /V1/products/attributes<br/>our multi products-attributes(<br/>    Hash $config,<br/>    Hash :$data!|Retrieve all attributes for entity type|GET|/V1/products/attributes|
-|categories-attributes|    Hash $config,<br/>    Hash :$search_criteria = %()<br/>) {<br/>    my $query_string = search-criteria-to-query-string $search_criteria;<br/>    Magento::HTTP::request<br/>        method  => 'GET',<br/>        config  => $config,<br/>        uri     => "rest/V1/categories/attributes?$query_string";<br/>}<br/>#GET    /V1/categories/attributes/:attribute_code<br/>our multi categories-attributes(<br/>    Hash $config,<br/>    Str  :$attribute_code!|Retrieve all attributes for entity type|GET|/V1/categories/attributes|
+|products-attributes|    Hash $config,<br/>    Hash :$search_criteria = %{}|Retrieve all attributes for entity type|GET|/V1/products/attributes|
+|products-attributes|    Hash $config,<br/>    Hash :$data!|Save attribute data|POST|/V1/products/attributes|
+|categories-attributes|    Hash $config,<br/>    Hash :$search_criteria = %{}|Retrieve all attributes for entity type|GET|/V1/categories/attributes|
 |products-types|    Hash $config|Retrieve available product types|GET|/V1/products/types|
-|products-attribute-sets|    Hash $config,<br/>    Hash :$search_criteria = %()<br/>) {<br/>    my $query_string = search-criteria-to-query-string $search_criteria;<br/>    Magento::HTTP::request<br/>        method  => 'GET',<br/>        config  => $config,<br/>        uri     => "rest/V1/products/attribute-sets/sets/list?$query_string";<br/>}<br/>#GET    /V1/products/attribute-sets/:attribute_set_id<br/>our multi products-attribute-sets(<br/>    Hash $config,<br/>    Int  :$attribute_set_id!|Retrieve list of Attribute Sets|GET|/V1/products/attribute-sets/sets/list|
+|products-attribute-sets|    Hash $config,<br/>    Hash :$search_criteria = %{}|Retrieve list of Attribute Sets|GET|/V1/products/attribute-sets/sets/list|
 |products-attribute-sets|    Hash $config,<br/>    Hash :$data!|Create attribute set from data|POST|/V1/products/attribute-sets|
 |products-attribute-sets-attributes|    Hash $config,<br/>    Hash :$data!|Assign attribute to attribute set|POST|/V1/products/attribute-sets/attributes|
 |products-attribute-groups|    Hash $config,<br/>    Hash :$data!|Save attribute group|POST|/V1/products/attribute-sets/groups|
@@ -74,11 +76,13 @@
 |Subroutine|Parameters|Description|HTTP<br/>Method|Path|
 |:---|:---|:---|:---|:---|
 |cms-page|    Hash $config,<br/>    Int  :$page_id!|Retrieve page.|GET|/V1/cmsPage/:pageId|
-|cms-page-search|    Hash $config,<br/>    Hash :$search_criteria = %()<br/>) is export {<br/>my $query_string = search-criteria-to-query-string $search_criteria;<br/>    Magento::HTTP::request<br/>        method  => 'GET',<br/>        config  => $config,<br/>        uri     => "rest/V1/cmsPage/search?$query_string";<br/>}<br/><br/># POST   /V1/cmsPage<br/>our multi cms-page(<br/>    Hash $config,<br/>    Hash :$data!|Retrieve pages matching the specified criteria.|GET|/V1/cmsPage/search|
+|cms-page-search|    Hash $config,<br/>    Hash :$search_criteria = %{}|Retrieve pages matching the specified criteria.|GET|/V1/cmsPage/search|
+|cms-page|    Hash $config,<br/>    Hash :$data!|Save page.|POST|/V1/cmsPage|
 |cms-page|    Hash $config,<br/>    Str  :$id!,<br/>    Hash :$data!|Save page.|PUT|/V1/cmsPage/:id|
 |cms-page-delete|    Hash $config,<br/>    Int  :$page_id!|Delete page by ID.|DELETE|/V1/cmsPage/:pageId|
 |cms-block|    Hash $config,<br/>    Int  :$block_id!|Retrieve block.|GET|/V1/cmsBlock/:blockId|
-|cms-block-search|    Hash $config,<br/>    Hash :$search_criteria = %()<br/>) is export {<br/>my $query_string = search-criteria-to-query-string $search_criteria;<br/>    Magento::HTTP::request<br/>        method  => 'GET',<br/>        config  => $config,<br/>        uri     => "rest/V1/cmsBlock/search?$query_string";<br/>}<br/><br/># POST   /V1/cmsBlock<br/>our multi cms-block(<br/>    Hash $config,<br/>    Hash :$data!|Retrieve blocks matching the specified criteria.|GET|/V1/cmsBlock/search|
+|cms-block-search|    Hash $config,<br/>    Hash :$search_criteria = %{}|Retrieve blocks matching the specified criteria.|GET|/V1/cmsBlock/search|
+|cms-block|    Hash $config,<br/>    Hash :$data!|Save block.|POST|/V1/cmsBlock|
 |cms-block|    Hash $config,<br/>    Str  :$id!,<br/>    Hash :$data!|Save block.|PUT|/V1/cmsBlock/:id|
 |cms-block-delete|    Hash $config,<br/>    Int  :$block_id!|Delete block by ID.|DELETE|/V1/cmsBlock/:blockId|
 ## Customer
@@ -233,7 +237,8 @@
 |carts-mine-totals|    Hash $config|Returns quote totals data for a specified cart.|GET|/V1/carts/mine/totals|
 |carts-order|    Hash $config,<br/>    Int  :$cart_id!,<br/>    Hash :$data!|Places an order for a specified cart.|PUT|/V1/carts/:cartId/order|
 |carts-payment-methods|    Hash $config,<br/>    Int  :$cart_id!|Lists available payment methods for a specified shopping cart. This call returns an array of objects, but detailed information about each objectâ€™s attributes might not be included.  See http://devdocs.magento.com/codelinks/attributes.html#PaymentMethodManagementInterface to determine which call to use to get detailed information about all attributes for an object.|GET|/V1/carts/:cartId/payment-methods|
-|carts-search|    Hash $config,<br/>    Hash :$search_criteria = %()<br/>) is export {<br/>    my $query_string = search-criteria-to-query-string $search_criteria;<br/>    Magento::HTTP::request<br/>        method  => 'GET',<br/>        config  => $config,<br/>        uri     => "rest/V1/carts/search?$query_string";<br/>}<br/><br/>proto sub carts-selected-payment-method(|) is export {*}<br/># GET    /V1/carts/:cartId/selected-payment-method<br/>our multi carts-selected-payment-method(<br/>    Hash $config,<br/>    Int  :$cart_id!|Enables administrative users to list carts that match specified search criteria. This call returns an array of objects, but detailed information about each objectâ€™s attributes might not be included.  See http://devdocs.magento.com/codelinks/attributes.html#CartRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.|GET|/V1/carts/search|
+|carts-search|    Hash $config,<br/>    Hash :$search_criteria = %{}|Enables administrative users to list carts that match specified search criteria. This call returns an array of objects, but detailed information about each objectâ€™s attributes might not be included.  See http://devdocs.magento.com/codelinks/attributes.html#CartRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.|GET|/V1/carts/search|
+|carts-selected-payment-method|    Hash $config,<br/>    Int  :$cart_id!|Returns the payment method for a specified shopping cart.|GET|/V1/carts/:cartId/selected-payment-method|
 |carts-selected-payment-method|    Hash $config,<br/>    Int  :$cart_id!,<br/>    Hash :$data!|Adds a specified payment method to a specified shopping cart.|PUT|/V1/carts/:cartId/selected-payment-method|
 |carts-shipping-methods|    Hash $config,<br/>    Int  :$cart_id!|Lists applicable shipping methods for a specified quote.|GET|/V1/carts/:cartId/shipping-methods|
 |carts-totals|    Hash $config,<br/>    Int  :$cart_id!|Returns quote totals data for a specified cart.|GET|/V1/carts/:cartId/totals|
@@ -337,10 +342,12 @@
 |coupons-delete-by-codes|    Hash $config,<br/>    Hash :$data!|Delete coupon by coupon codes.|POST|/V1/coupons/deleteByCodes|
 |coupons-delete-by-ids|    Hash $config,<br/>    Hash :$data!|Delete coupon by coupon ids.|POST|/V1/coupons/deleteByIds|
 |coupons-generate|    Hash $config,<br/>    Hash :$data!|Generate coupon for a rule|POST|/V1/coupons/generate|
-|coupons-search|    Hash $config,<br/>    Hash :$search_criteria = %()<br/>) is export {<br/>    my $query_string = search-criteria-to-query-string $search_criteria;<br/>    Magento::HTTP::request<br/>        method  => 'GET',<br/>        config  => $config,<br/>        uri     => "rest/V1/coupons/search?$query_string";<br/>}<br/><br/>proto sub sales-rules(|) is export {*}<br/># GET    /V1/salesRules/:ruleId<br/>our multi sales-rules(<br/>    Hash $config,<br/>    Int  :$rule_id!|Retrieve a coupon using the specified search criteria. This call returns an array of objects, but detailed information about each objectâ€™s attributes might not be included. See http://devdocs.magento.com/codelinks/attributes.html#CouponRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.|GET|/V1/coupons/search|
+|coupons-search|    Hash $config,<br/>    Hash :$search_criteria = %{}|Retrieve a coupon using the specified search criteria. This call returns an array of objects, but detailed information about each objectâ€™s attributes might not be included. See http://devdocs.magento.com/codelinks/attributes.html#CouponRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.|GET|/V1/coupons/search|
+|sales-rules|    Hash $config,<br/>    Int  :$rule_id!|Get rule by ID.|GET|/V1/salesRules/:ruleId|
 |sales-rules|    Hash $config,<br/>    Hash :$data!|Save sales rule.|POST|/V1/salesRules|
 |sales-rules|    Hash $config,<br/>    Int  :$rule_id!,<br/>    Hash :$data!|Save sales rule.|PUT|/V1/salesRules/:ruleId|
 |sales-rules-delete|    Hash $config,<br/>    Int  :$rule_id!|Delete rule by ID.|DELETE|/V1/salesRules/:ruleId|
+|sales-rules-search|    Hash $config,<br/>    Hash :$search_criteria = %{}|Retrieve sales rules that match te specified criteria. This call returns an array of objects, but detailed information about each objectâ€™s attributes might not be included. See http://devdocs.magento.com/codelinks/attributes.html#RuleRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.|GET|/V1/salesRules/search|
 ## Search
 |Subroutine|Parameters|Description|HTTP<br/>Method|Path|
 |:---|:---|:---|:---|:---|
@@ -358,11 +365,14 @@
 |tax-rates|    Hash $config,<br/>    Int  :$rate_id!|Get tax rate|GET|/V1/taxRates/:rateId|
 |tax-rates|    Hash $config,<br/>    Hash :$data!|Create or update tax rate|PUT|/V1/taxRates|
 |tax-rates-delete|    Hash $config,<br/>    Int  :$rate_id!|Delete tax rate|DELETE|/V1/taxRates/:rateId|
-|tax-rates-search|    Hash $config,<br/>    Hash :$search_criteria = %()<br/>) is export {<br/>    my $query_string = search-criteria-to-query-string $search_criteria;<br/>    Magento::HTTP::request<br/>        method  => 'GET',<br/>        config  => $config,<br/>        uri     => "rest/V1/taxRates/search?$query_string";<br/>}<br/><br/>proto sub tax-rules(|) is export {*}<br/># POST   /V1/taxRules<br/>our multi tax-rules(<br/>    Hash $config,<br/>    Hash :$data!|Search TaxRates This call returns an array of objects, but detailed information about each objectâ€™s attributes might not be included. See http://devdocs.magento.com/codelinks/attributes.html#TaxRateRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.|GET|/V1/taxRates/search|
+|tax-rates-search|    Hash $config,<br/>    Hash :$search_criteria = %{}|Search TaxRates This call returns an array of objects, but detailed information about each objectâ€™s attributes might not be included. See http://devdocs.magento.com/codelinks/attributes.html#TaxRateRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.|GET|/V1/taxRates/search|
+|tax-rules|    Hash $config,<br/>    Hash :$data!|Save TaxRule|POST|/V1/taxRules|
 |tax-rules|    Hash $config,<br/>    Hash :$data!|Save TaxRule|PUT|/V1/taxRules|
 |tax-rules-delete|    Hash $config,<br/>    Int  :$rule_id!|Delete TaxRule|DELETE|/V1/taxRules/:ruleId|
 |tax-rules|    Hash $config,<br/>    Int  :$rule_id!|Get TaxRule|GET|/V1/taxRules/:ruleId|
-|tax-rules-search|    Hash $config,<br/>    Hash :$search_criteria = %()<br/>) is export {<br/>    my $query_string = search-criteria-to-query-string $search_criteria;<br/>    Magento::HTTP::request<br/>        method  => 'GET',<br/>        config  => $config,<br/>        uri     => "rest/V1/taxRules/search?$query_string";<br/>}<br/><br/>proto sub tax-classes(|) is export {*}<br/># POST   /V1/taxClasses<br/>our multi tax-classes(<br/>    Hash $config,<br/>    Hash :$data!|Search TaxRules This call returns an array of objects, but detailed information about each objectâ€™s attributes might not be included. See http://devdocs.magento.com/codelinks/attributes.html#TaxRuleRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.|GET|/V1/taxRules/search|
+|tax-rules-search|    Hash $config,<br/>    Hash :$search_criteria = %{}|Search TaxRules This call returns an array of objects, but detailed information about each objectâ€™s attributes might not be included. See http://devdocs.magento.com/codelinks/attributes.html#TaxRuleRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.|GET|/V1/taxRules/search|
+|tax-classes|    Hash $config,<br/>    Hash :$data!|Create a Tax Class|POST|/V1/taxClasses|
 |tax-classes|    Hash $config,<br/>    Int  :$tax_class_id!|Get a tax class with the given tax class id.|GET|/V1/taxClasses/:taxClassId|
 |tax-classes|    Hash $config,<br/>    Int  :$class_id!,<br/>    Hash :$data!|Create a Tax Class|PUT|/V1/taxClasses/:classId|
 |tax-classes-delete|    Hash $config,<br/>    Int  :$tax_class_id!|Delete a tax class with the given tax class id.|DELETE|/V1/taxClasses/:taxClassId|
+|tax-classes-search|    Hash $config,<br/>    Hash :$search_criteria = %{}|Retrieve tax classes which match a specific criteria. This call returns an array of objects, but detailed information about each objectâ€™s attributes might not be included. See http://devdocs.magento.com/codelinks/attributes.html#TaxClassRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.|GET|/V1/taxClasses/search|
